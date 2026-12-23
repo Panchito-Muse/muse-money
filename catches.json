@@ -1,0 +1,16 @@
+[
+  {
+    "id": "catch-001",
+    "watch_id": "watch-001",
+    "item": "Wireless Headphones (Example)",
+    "store": "Example Store",
+    "price_paid": 249.99,
+    "price_seen": 199.99,
+    "amount": 50.0,
+    "currency": "USD",
+    "status": "pending",
+    "detected_at": "2026-12-10T09:00:00+00:00",
+    "window_closes": "2026-12-31",
+    "evidence": "Example catch - this is what a real one looks like. Yours will have the store page your Muse checked."
+  }
+]
