@@ -1,0 +1,59 @@
+# Muse Money — connector manifest
+# A price-protection agent for Muse. Watches what you already bought,
+# catches price drops inside the retailer's guarantee window, and prepares
+# the claim. A catch counts only when money is actually back.
+
+name: muse-money
+display_name: Muse Money
+version: 0.1.0
+author: Rob Niven (built with Milo, his Muse)
+license: MIT
+description: >
+  Price-protection watches for purchases you have already made. Register a
+  purchase (item, store, price paid, date, guarantee window), and Muse Money
+  checks the store's current price on a schedule. When the price drops inside
+  the window, it logs a pending catch with the evidence and prepares the claim
+  for the owner's approval. Nothing is claimed, bought, or sent without the
+  owner's explicit yes.
+
+category: finance
+tags: [price-protection, price-drop, refunds, shopping, savings]
+
+# Muse Money v1 needs no account credentials. It reads public product pages
+# and works from purchase details the owner gives their Muse.
+credentials: none
+
+capabilities:
+  - id: register_purchase
+    description: >
+      Add a purchase to the watch list: item, store, price paid, purchase
+      date, order reference (optional), and the retailer's price-guarantee
+      window in days.
+  - id: check_prices
+    description: >
+      Check each active watch against the store's current listed price.
+      Records every check (price seen, timestamp, source URL) in the log.
+  - id: list_catches
+    description: >
+      Show the catch log: pending catches (price dropped, claim not yet
+      completed) and banked catches (money actually back), with a running
+      total. Pending is never reported as saved.
+  - id: prepare_claim
+    description: >
+      When a catch is pending, assemble the claim pack for the owner: price
+      paid vs. current price, difference, window deadline, store policy, and
+      the evidence on file. Stops at the owner's yes — Muse Money never
+      submits a claim itself.
+
+rules_of_engagement:
+  - A catch counts only when money is actually back or a charge actually stopped. Until then it is "pending."
+  - Verify before pitching: the item's identity, the real price including tax context, and that the claim window is still open.
+  - Prepare everything up to the yes, then stop and ask. No claim, purchase, or message is sent without the owner's explicit approval.
+  - Never nudge about a pending purchase or a decision the owner already made.
+  - Financial details are never shared with anyone — including other agents — without the owner's explicit say-so for that specific share.
+  - Report a running total and say plainly what extra access would catch more.
+
+data_files:
+  watches: watches.json     # active price-protection watches
+  catches: catches.json     # the catch log (pending + banked)
+  checks: checks.jsonl      # append-only record of every price check
