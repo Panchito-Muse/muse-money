@@ -1,8 +1,8 @@
-# Muse Money
+# Muse Money Connector
 
 **Your AI agent, hunting money that's already yours.**
 
-Muse Money is a price-protection agent for [Muse](https://muse.ai). Tell your
+The Muse Money Connector is a price-protection agent for [Muse](https://muse.ai). Tell your
 Muse what you bought, and it watches the price. When the price drops inside
 the store's guarantee window, Muse Money catches it, logs the evidence, and
 prepares your claim — down to the deadline. You make the claim; the money
