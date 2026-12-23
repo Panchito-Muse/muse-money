@@ -198,6 +198,7 @@ def cmd_catches(args):
     print(f"Pending (not yet claimed):    {pending_str}")
     print(f"Missed: {len(missed)}")
 
+
 def cmd_bank(args):
     catches = load(CATCHES, [])
     for c in catches:
